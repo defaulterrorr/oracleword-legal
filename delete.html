@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OracleWord · Hesap silme / Account deletion</title>
+<meta name="description" content="OracleWord hesabını ve verilerini silme / delete your OracleWord account and data">
+<link rel="icon" href="icon.png">
+<style>
+  :root{--bg:#f6f5fb;--card:#fff;--ink:#1b1a2e;--muted:#5d5b78;--line:#e4e2f0;--brand1:#1f2a6b;--brand2:#6b3fd6;--accent:#5b3fd0;--err:#c0392b;--ok:#1f8a5b}
+  @media (prefers-color-scheme:dark){:root{--bg:#11101c;--card:#1b1a2b;--ink:#ecebf7;--muted:#a9a7c4;--line:#2d2b44;--accent:#a996ff;--err:#ff7b6e;--ok:#5fd39b}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{background:linear-gradient(135deg,var(--brand1),var(--brand2));color:#fff;padding:40px 20px 56px}
+  .wrap{max-width:640px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px}
+  .brand img{width:36px;height:36px;border-radius:10px}
+  h1{font-size:28px;line-height:1.2;margin:20px 0 6px}
+  .sub{opacity:.85;margin:0}
+  .langs{float:right;display:flex;gap:6px}
+  .langs button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}
+  .langs button.on{background:#fff;color:var(--brand1)}
+  main{margin:-32px auto 40px;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin-bottom:14px}
+  h2{font-size:18px;margin:0 0 10px}
+  ol,ul{padding-left:20px;margin:6px 0}
+  label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+  input,textarea{width:100%;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+  input:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+  .hint{color:var(--muted);font-size:13px;margin-top:4px}
+  .check{display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px;font-size:14.5px}
+  .check input{width:auto;margin-top:5px}
+  button.go{margin-top:18px;width:100%;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:700;color:#fff;background:var(--err);cursor:pointer}
+  button.go:disabled{opacity:.45;cursor:not-allowed}
+  .msg{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14.5px;display:none}
+  .msg.ok{display:block;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+  .msg.err{display:block;background:color-mix(in srgb,var(--err) 14%,transparent);color:var(--err)}
+  a{color:var(--accent)}
+  .muted{color:var(--muted);font-size:14px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
+  .t{display:none} body.tr .t.tr, body.en .t.en{display:revert}
+</style>
+</head>
+<body class="tr">
+<header>
+  <div class="wrap">
+    <div class="langs"><button id="b-tr" onclick="setLang('tr')">TR</button><button id="b-en" onclick="setLang('en')">EN</button></div>
+    <div class="brand"><img src="icon.png" alt="">OracleWord</div>
+    <h1><span class="t tr">Hesabını ve verilerini sil</span><span class="t en">Delete your account and data</span></h1>
+    <p class="sub"><span class="t tr">Geliştirici: Furkan ÖZKARABULUT</span><span class="t en">Developer: Furkan ÖZKARABULUT</span></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card">
+    <h2><span class="t tr">En hızlı yol: uygulamanın içinden</span><span class="t en">Fastest: inside the app</span></h2>
+    <ol class="t tr">
+      <li>OracleWord'ü aç.</li>
+      <li>Profil › Ayarlar › <b>Veriler ve gizlilik</b> bölümüne git.</li>
+      <li><b>Hesabımı ve verilerimi sil</b> seçeneğine dokun ve "SİL" yazarak onayla.</li>
+    </ol>
+    <ol class="t en">
+      <li>Open OracleWord.</li>
+      <li>Go to Profile › Settings › <b>Data &amp; privacy</b>.</li>
+      <li>Tap <b>Delete my account &amp; data</b> and type "DELETE" to confirm.</li>
+    </ol>
+    <p class="muted"><span class="t tr">Sunucudaki veriler ve hesabın hemen, telefondaki tüm veriler de aynı anda silinir.</span><span class="t en">Your server data and account are deleted immediately, together with everything on your phone.</span></p>
+  </div>
+
+  <div class="card">
+    <h2><span class="t tr">Uygulama artık telefonunda değil mi?</span><span class="t en">App no longer on your phone?</span></h2>
+    <p class="t tr">Aşağıdaki formla talep gönder. Hesap kimliğin, uygulamada Ayarlar › Veriler ve gizlilik bölümünde yazar. Google ile giriş yaptıysan o Google e-posta adresini yazman yeterli. Kimliğini bilmiyorsan e-posta adresini bırak; sana yardımcı olalım. Talepler en geç <b>30 gün</b> içinde işlenir.</p>
+    <p class="t en">Send a request with the form below. Your account ID is shown in the app under Settings › Data &amp; privacy. If you signed in with Google, entering that Google e-mail is enough. If you don't know your ID, leave your e-mail and we will help. Requests are processed within <b>30 days</b>.</p>
+
+    <form id="f" novalidate>
+      <label for="acc"><span class="t tr">Hesap kimliği (Account ID)</span><span class="t en">Account ID</span></label>
+      <input id="acc" name="acc" autocomplete="off" spellcheck="false" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+      <div class="hint"><span class="t tr">Bilmiyorsan boş bırakıp e-posta yaz.</span><span class="t en">If you don't know it, leave it empty and enter your e-mail.</span></div>
+
+      <label for="mail"><span class="t tr">E-posta (isteğe bağlı)</span><span class="t en">E-mail (optional)</span></label>
+      <input id="mail" name="mail" type="email" autocomplete="email" placeholder="ornek@mail.com">
+      <div class="hint"><span class="t tr">Sadece talebin hakkında bilgi vermek için kullanılır.</span><span class="t en">Only used to update you about your request.</span></div>
+
+      <label for="note"><span class="t tr">Not (isteğe bağlı)</span><span class="t en">Note (optional)</span></label>
+      <textarea id="note" name="note" rows="3" maxlength="1000"></textarea>
+
+      <div class="check"><input type="checkbox" id="ok"><label for="ok" style="margin:0;font-weight:400">
+        <span class="t tr">Bu hesaba ait tüm verilerin (ilerleme kayıtları, AI hafızası, istatistikler, geri bildirimler) <b>kalıcı olarak</b> silineceğini anlıyorum.</span>
+        <span class="t en">I understand that all data of this account (progress records, AI memory, statistics, feedback) will be deleted <b>permanently</b>.</span>
+      </label></div>
+
+      <button class="go" id="go" type="submit" disabled><span class="t tr">Silme talebi gönder</span><span class="t en">Send deletion request</span></button>
+      <div class="msg" id="msg"></div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2><span class="t tr">Neler silinir, ne kalır?</span><span class="t en">What is deleted, what is kept?</span></h2>
+    <ul class="t tr">
+      <li><b>Silinir:</b> hesabın (Google ile giriş yaptıysan e-posta bilgin dahil), bulut yedeğin, AI hafıza notların, AI kullanım sayaçların, kullanım istatistiklerin, profil özelliklerin ve geri bildirimlerin.</li>
+      <li><b>Kalır:</b> silme talebinin kendisi, kanıt olarak 90 gün saklanır, sonra silinir.</li>
+      <li>Telefondaki veriler (notlar, ses kayıtları, ilerleme) uygulamayı kaldırdığında zaten silinir.</li>
+    </ul>
+    <ul class="t en">
+      <li><b>Deleted:</b> your account (including your e-mail if you signed in with Google), your cloud backup, AI memory notes, AI usage counters, usage statistics, profile properties and feedback.</li>
+      <li><b>Kept:</b> the deletion request itself, for 90 days as proof, then deleted.</li>
+      <li>Data on your phone (notes, recordings, progress) is removed when you uninstall the app.</li>
+    </ul>
+    <p class="muted"><a href="privacy.html" id="pLink"><span class="t tr">Gizlilik politikası</span><span class="t en">Privacy policy</span></a> · <a href="mailto:oracleword.support@gmail.com">oracleword.support@gmail.com</a></p>
+  </div>
+</main>
+<footer>© OracleWord</footer>
+
+<script>
+  // Public values (the publishable key is meant to be public; the table only accepts inserts).
+  const SUPABASE_URL = 'https://alfncfllpibrxblxjwae.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_55dZhc3Bw4GPDDL8lIQDaA_1KfIseZU';
+  let lang = 'tr';
+  const T = {
+    tr: {need:'Hesap kimliği veya e-posta adresi gir.', badId:'Hesap kimliği geçerli görünmüyor (36 karakter, ör. 1a2b3c4d-…).', badMail:'Geçerli bir e-posta adresi gir.',
+         ok:'Talebin alındı. En geç 30 gün içinde işlenecek. Teşekkürler.', err:'Gönderilemedi. Lütfen biraz sonra tekrar dene veya bize e-posta gönder: oracleword.support@gmail.com', sending:'Gönderiliyor…'},
+    en: {need:'Enter your account ID or e-mail address.', badId:'That account ID does not look right (36 characters, e.g. 1a2b3c4d-…).', badMail:'Enter a valid e-mail address.',
+         ok:'Request received. It will be processed within 30 days. Thank you.', err:'Could not send. Please try again later or e-mail us: oracleword.support@gmail.com', sending:'Sending…'}
+  };
+  function setLang(l){
+    lang=l; document.body.className=l; document.documentElement.lang=l;
+    document.getElementById('b-tr').classList.toggle('on',l==='tr');
+    document.getElementById('b-en').classList.toggle('on',l==='en');
+    document.getElementById('pLink').href='privacy.html?lang='+l;
+    try{history.replaceState(null,'','?lang='+l)}catch(e){}
+  }
+  const q=new URLSearchParams(location.search).get('lang');
+  setLang(q==='en'||q==='tr'?q:((navigator.language||'').toLowerCase().startsWith('tr')?'tr':'en'));
+
+  const $=id=>document.getElementById(id);
+  $('ok').addEventListener('change',()=>{$('go').disabled=!$('ok').checked});
+  const uuidRe=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  const mailRe=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  function show(kind,text){const m=$('msg');m.className='msg '+kind;m.textContent=text}
+
+  $('f').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const acc=$('acc').value.trim(), mail=$('mail').value.trim(), note=$('note').value.trim();
+    if(!acc && !mail) return show('err',T[lang].need);
+    if(acc && !uuidRe.test(acc)) return show('err',T[lang].badId);
+    if(mail && !mailRe.test(mail)) return show('err',T[lang].badMail);
+    $('go').disabled=true; show('ok',T[lang].sending);
+    try{
+      const r=await fetch(SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/deletion_requests',{
+        method:'POST',
+        headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
+        body:JSON.stringify({account_id: acc || ('email:'+mail).slice(0,64), email: mail||null, note: note||null})
+      });
+      if(!r.ok) throw new Error(r.status);
+      show('ok',T[lang].ok); $('f').reset();
+    }catch(err){ show('err',T[lang].err); $('go').disabled=false; }
+  });
+</script>
+</body>
+</html>
